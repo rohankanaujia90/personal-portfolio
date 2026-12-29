@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --color-background: #0a0a0a;
-  --color-primary: #a855f7;
-  --color-secondary: #3b82f6;
-  --color-accent: #ec4899;
+@theme {
+  --color-base: #08070d;
+  --color-panel: #13111c;
+  --color-line: #2a2638;
+  --color-accent: #b57bff;
 }
 
 @layer base {
-  body {
-    background-color: var(--color-background);
-    color: var(--color-slate-300);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--color-base); color: #cfcbdc; }
+  h1, h2, h3 { color: #fff; text-wrap: balance; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .button { @apply inline-block cursor-pointer rounded-md px-5 py-2.5 font-semibold transition-colors; }
+  .button-main { @apply bg-accent text-black hover:bg-white; }
+  .button-line { @apply border border-line bg-base text-white hover:border-accent; }
+  .panel { @apply rounded-xl border border-line bg-panel; }
+  .field { @apply mt-1.5 block w-full rounded-md border border-line bg-base px-3 py-2.5 text-white focus:border-accent focus:outline-none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

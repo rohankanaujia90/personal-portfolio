@@ -1,45 +1,83 @@
+import { Component, Suspense, lazy } from 'react'
+import Header from './components/Header'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
-import Header from './components/Header'
-import Skills from './components/Skills'
-import Education from './components/Education'
-import Certifications from './components/Certifications'
-import About from './components/About'
+import Section from './components/Section'
+import { certificates, education, skills } from './profile'
 
-import CanvasBackground from './components/CanvasBackground'
+const Background = lazy(() => import('./components/Background'))
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function App() {
-  return (
-    <div className="bg-[#050505] min-h-screen text-slate-200 font-sans selection:bg-primary/30 relative overflow-hidden">
-      
-      {/* 3D Interactive Background */}
-      <CanvasBackground />
-
-      {/* Global Premium Noise/Grain Overlay */}
-      <div 
-        className="fixed inset-0 opacity-[0.03] mix-blend-screen pointer-events-none z-50"
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
-      ></div>
-
-      {/* Global Ambient Spotlights - reduced opacity since 3D background provides depth */}
-      <div className="fixed top-[-10%] right-[10%] w-[800px] aspect-square bg-[#4f46e5]/10 rounded-full blur-[160px] opacity-40 pointer-events-none z-0"></div>
-      <div className="fixed bottom-[-10%] left-[10%] w-[600px] aspect-square bg-[#f97316]/5 rounded-full blur-[150px] opacity-30 pointer-events-none z-0"></div>
-
-      <main className="w-full relative min-h-screen">
-        <div className="relative z-10">
-          <Header />
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Education />
-          <Certifications />
-          <Contact />
-        </div>
-      </main>
-    </div>
-  )
+// The page still works on devices that cannot draw the 3D background
+class Optional extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() { return this.state.failed ? null : this.props.children }
 }
 
-export default App
+export default function App() {
+  return (
+    <>
+      {!reducedMotion && (
+        <Optional>
+          <Suspense fallback={null}><Background /></Suspense>
+        </Optional>
+      )}
+      <Header />
+      <main>
+        <Hero />
+        <Projects />
+
+        <Section id="about" title="About me">
+          <div className="max-w-3xl space-y-5 text-lg leading-relaxed">
+            <p>
+              I am a full stack developer and a B.Tech Computer Science student. It started with a simple curiosity
+              about how the web works, and grew into building complete applications: the database, the server and the interface.
+            </p>
+            <p>
+              My recent projects include web apps with the MERN stack and FastAPI, a Flutter app built with a hackathon team,
+              and data analysis with Python and SQL.
+            </p>
+            <p>When I am not writing code, I explore new web technologies and work on my UI/UX design skills.</p>
+          </div>
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <dl className="panel divide-y divide-line">
+            {skills.map(([group, names]) => (
+              <div key={group} className="grid gap-2 p-5 md:grid-cols-[14rem_1fr]">
+                <dt className="font-semibold text-white">{group}</dt>
+                <dd className="leading-relaxed">{names.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="education" title="Education">
+          <ul className="grid gap-6 md:grid-cols-2">
+            {education.map(item => (
+              <li key={item.title} className="panel p-6">
+                <h3 className="text-xl font-semibold">{item.title}</h3>
+                <p className="mt-1 text-accent">{item.place}, {item.period}</p>
+                <p className="mt-3 leading-relaxed">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-12 mb-4 text-xl font-semibold">Certificates</h3>
+          <ul className="panel divide-y divide-line">
+            {certificates.map(item => (
+              <li key={item.title} className="flex flex-wrap justify-between gap-x-6 gap-y-1 p-4">
+                <span className="text-white">{item.title}</span>
+                <span>{item.issuer}, {item.date}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Contact />
+      </main>
+      <footer className="border-t border-line py-8 text-center text-sm">Built by Rohan Kanaujia with MongoDB, Express, React and Node.js.</footer>
+    </>
+  )
+}
