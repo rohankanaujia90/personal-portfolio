@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "library",
+    "title": "Library Management System",
+    "description": "Add books, issue them to students by roll number and track return dates. Copy counts stay correct even when two people take the last copy at once.",
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js"
+    ],
+    "image": "/projects/library.webp",
+    "liveUrl": "https://college-library-rohan.onrender.com",
+    "codeUrl": "https://github.com/rohankanaujia90/Backend_FSD/tree/main/Library-Management-System"
+  },
+  {
+    "slug": "cohort-interview-ai",
+    "title": "Cohort Interview AI",
+    "description": "A technical interviewer that asks 8 to 12 adaptive questions based on what a learner has completed, then writes structured feedback.",
+    "tech": [
+      "React",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL"
+    ],
+    "image": "/projects/interview.webp",
+    "liveUrl": "https://ai-interview-eta-six.vercel.app",
+    "codeUrl": "https://github.com/rohankanaujia90/ai_interview"
+  },
+  {
+    "slug": "campussphere",
+    "title": "CampusSphere",
+    "description": "A hackathon team project where students show projects, find teammates by skill match and plan for upcoming opportunities.",
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Serverpod",
+      "PostgreSQL"
+    ],
+    "codeUrl": "https://github.com/rohankanaujia90/CampusSphere"
+  },
+  {
+    "slug": "sentinel",
+    "title": "Sentinel UPI Monitoring",
+    "description": "A fraud-monitoring prototype with rule-based screening, role-based access and two-step sign-in. It runs in the browser on synthetic data.",
+    "tech": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Web Crypto"
+    ],
+    "image": "/projects/sentinel.webp",
+    "liveUrl": "https://rohankanaujia90.github.io/UPI-Fraud-Monitoring-Dashboard/",
+    "codeUrl": "https://github.com/rohankanaujia90/UPI-Fraud-Monitoring-Dashboard"
+  },
+  {
+    "slug": "naboshare",
+    "title": "NaboShare",
+    "description": "A rental marketplace for colleges, hostels and housing societies, with communities, item listings, rental requests and a trust score.",
+    "tech": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "image": "/projects/naboshare.webp",
+    "codeUrl": "https://github.com/rohankanaujia90/NaboShare"
+  },
+  {
+    "slug": "employee-attrition",
+    "title": "Employee Attrition Analysis",
+    "description": "A college data project on why employees leave: Python cleans the IBM HR dataset, and an Oracle star schema prepares it for Power BI.",
+    "tech": [
+      "Python",
+      "pandas",
+      "Oracle SQL",
+      "Power BI"
+    ],
+    "codeUrl": "https://github.com/rohankanaujia90/employee-attrition-analysis"
+  },
+  {
+    "slug": "roohh-fragrances",
+    "title": "Roohh Fragrances",
+    "description": "A perfume storefront with product pages, a cart and an admin page.",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "image": "/projects/roohh.webp",
+    "liveUrl": "https://rohankanaujia90.github.io/roohhfragrance/",
+    "codeUrl": "https://github.com/rohankanaujia90/roohhfragrance"
+  },
+  {
+    "slug": "airbnb-clone",
+    "title": "Airbnb Clone",
+    "description": "The Airbnb home page rebuilt with category filters, listing cards and modals.",
+    "tech": [
+      "React",
+      "CSS"
+    ],
+    "image": "/projects/airbnb.webp",
+    "codeUrl": "https://github.com/rohankanaujia90/airbnb_cloning"
+  },
+  {
+    "slug": "currency-converter",
+    "title": "Real Time Currency Converter",
+    "description": "Converts between currencies with live exchange rates.",
+    "tech": [
+      "React",
+      "Tailwind CSS"
+    ],
+    "image": "/projects/currency.webp",
+    "codeUrl": "https://github.com/rohankanaujia90/ReactJs/tree/main/06currencyConvertor"
+  },
+  {
+    "slug": "youtube-clone",
+    "title": "YouTube Homepage Clone",
+    "description": "The YouTube home page rebuilt with plain HTML and CSS.",
+    "tech": [
+      "HTML",
+      "CSS"
+    ],
+    "image": "/projects/youtube.webp"
+  }
+]
