@@ -1,16 +1,56 @@
-# React + Vite
+# Rohan Kanaujia Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio, built with the MERN stack: MongoDB, Express, React and Node.js.
 
-Currently, two official plugins are available:
+**Live site:** https://rohankanaujia.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Projects are stored in MongoDB and served by an Express API
+- Contact form that saves messages in MongoDB
+- 3D background with three.js, switched off for visitors who prefer less motion
+- Works on phones, and still shows the projects if the database is unavailable
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Setup
 
-## Expanding the ESLint configuration
+```
+npm install
+copy .env.example .env
+npm run seed
+npm run server
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+In a second terminal, run `npm run dev` and open http://localhost:5173.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| MONGO_URI | Yes | MongoDB connection string |
+| PORT | No | Local server port, 5000 by default |
+
+## Update the site
+
+- **Projects:** edit `data/projects.json`, put the screenshot in `public/projects`, then run `npm run seed`.
+- **Skills, education and certificates:** edit `src/profile.js`.
+- **Read contact messages:** run `npm run messages`.
+
+## API
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | /api/health | Check the server and database |
+| GET | /api/projects | List the projects |
+| POST | /api/messages | Send a message: `name`, `email`, `message` |
+
+## Checks
+
+```
+npm run lint
+npm test
+npm run build
+```
+
+## Deploy
+
+Vercel builds the React app and runs `api/index.js` as a serverless function. Add `MONGO_URI` in the Vercel project settings, and allow access from `0.0.0.0/0` in MongoDB Atlas.
